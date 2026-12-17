@@ -1,0 +1,40 @@
+{
+  "slug": "11metrics",
+  "name": "11metrics",
+  "version": "1.0.0",
+  "description": "Add the 11metrics pixel to every public page to track pageviews, attribution and conversions.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "chart-line",
+  "categories": ["analytics", "marketing"],
+  "tags": ["11metrics", "pixel", "attribution"],
+  "featured": true,
+  "capabilities": ["embed"],
+  "head": "head.html",
+  "settings": [
+    {
+      "key": "pixel_id",
+      "label": "Pixel ID",
+      "label_it": "ID pixel",
+      "type": "text",
+      "required": true,
+      "placeholder": "px_123456",
+      "help": "Find the pixel ID in your 11metrics workspace under Settings, Pixel.",
+      "help_it": "Trovi il pixel ID nel workspace 11metrics in Impostazioni, Pixel."
+    },
+    {
+      "key": "pixel_url",
+      "label": "Pixel script URL",
+      "label_it": "URL script pixel",
+      "type": "url",
+      "required": true,
+      "default": "https://app.11metrics.ai/pixel.js",
+      "help": "Keep the default unless pixel traffic runs through a custom domain.",
+      "help_it": "Lascia il valore predefinito salvo il traffico pixel passi da un dominio personalizzato."
+    }
+  ],
+  "csp": {
+    "script": ["https://app.11metrics.ai"],
+    "connect": ["https://app.11metrics.ai"]
+  }
+}

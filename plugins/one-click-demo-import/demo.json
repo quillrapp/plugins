@@ -1,0 +1,1117 @@
+{
+  "assets": [
+    {
+      "key": "newsroom",
+      "file": "assets/newsroom.jpg",
+      "alt": "Editorial desk with warm afternoon light",
+      "caption": "A neighborhood newsroom at work",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "studio",
+      "file": "assets/studio.jpg",
+      "alt": "Design studio wall with material samples",
+      "caption": "A slower studio practice",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "coast",
+      "file": "assets/coast.jpg",
+      "alt": "Coastal shoreline at high tide",
+      "caption": "Coastal resilience in practice",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "hardware",
+      "file": "assets/hardware.jpg",
+      "alt": "Independent hardware workshop bench",
+      "caption": "Small batch hardware workshop",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "market",
+      "file": "assets/market.jpg",
+      "alt": "Market stalls with fresh produce",
+      "caption": "Direct to consumer brands at a local market",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "city",
+      "file": "assets/city.jpg",
+      "alt": "Quiet city street in the early morning",
+      "caption": "The quieter side of the city",
+      "credit": "Quillr demo"
+    },
+    {
+      "key": "avatar",
+      "file": "assets/avatar.jpg",
+      "alt": "Portrait illustration of Giulia Ferri",
+      "caption": "Giulia Ferri",
+      "credit": "Quillr demo"
+    }
+  ],
+  "content_types": [],
+  "entries": [
+    {
+      "type": "authors",
+      "title": "Giulia Ferri",
+      "slug": "giulia-ferri",
+      "publish": true,
+      "data": {
+        "role": "Editorial lead",
+        "bio": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Giulia Ferri edits the demo desk at Quillr. She writes about local media, design and the people building quieter, better businesses."
+                }
+              ]
+            }
+          ]
+        },
+        "avatar": "{{asset:avatar}}"
+      }
+    },
+    {
+      "type": "pages",
+      "title": "About the Journal",
+      "slug": "about",
+      "publish": true,
+      "excerpt": "Who we are and what we cover.",
+      "data": {
+        "excerpt": "Who we are and what we cover.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Independent reporting for curious readers"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This demo journal shows how Quillr looks with real pages, articles and images. Every item here was created by the One Click Demo Import plugin and can be edited or removed at any time."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "We cover local business, design, technology and city life. Stories are short on hype and long on detail."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "What you will find"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Field notes from independent studios and newsrooms."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Practical guides for cities and coastal communities."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Interviews with people building small brands with care."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Good stories start with attention, not volume."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:studio}}",
+        "seo_description": "About the demo journal, its editorial approach and the topics it covers."
+      }
+    },
+    {
+      "type": "pages",
+      "title": "Contact",
+      "slug": "contact",
+      "publish": true,
+      "excerpt": "How to reach the editorial desk.",
+      "data": {
+        "excerpt": "How to reach the editorial desk.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Talk to the desk"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Have a tip, a correction or a story idea? Use the contact form on the site, or write to the editorial desk. We read every message and reply within two working days."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Pitch guidelines"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Send a short summary, why the story matters now and what you can report first hand. Links to previous work help."
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:city}}",
+        "seo_description": "Reach the demo journal editorial desk with tips, corrections and pitches."
+      }
+    },
+    {
+      "type": "pages",
+      "title": "Privacy Policy",
+      "slug": "privacy",
+      "publish": true,
+      "excerpt": "How this demo site handles data.",
+      "data": {
+        "excerpt": "How this demo site handles data.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Your data"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "This demo site stores form submissions in its own database so editors can follow up on messages. First-party analytics, when enabled, store aggregated daily counts without cookies or personal identifiers."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Replace this page with your own privacy policy before publishing the site."
+                }
+              ]
+            }
+          ]
+        },
+        "seo_description": "How the demo site handles form submissions and aggregated analytics."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "The quiet comeback of neighborhood newsrooms",
+      "slug": "quiet-comeback-neighborhood-newsrooms",
+      "excerpt": "Small newsrooms are rebuilding trust with slower reporting, clearer membership offers and a closer relationship with readers.",
+      "publish": true,
+      "data": {
+        "excerpt": "Small newsrooms are rebuilding trust with slower reporting, clearer membership offers and a closer relationship with readers.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Small desks, deep roots"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Across mid-sized cities, small editorial teams are choosing depth over volume. Instead of chasing every alert, they publish fewer stories with more context and clearer sourcing."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The shift is visible in membership numbers. Readers respond to a clear promise: someone is paying attention to the streets they walk every day."
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "A local newsroom is a habit, not a feed. People come back when they recognize the place."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "What changed"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Newsletters that explain one story per week instead of ten headlines per day."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Membership tiers tied to reporting time rather than access to a paywall."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Events that put reporters in the same room as readers."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The model is not easy, but it is durable. Small teams are learning that trust compounds when the coverage is consistent and the tone stays calm."
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:newsroom}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "business",
+        "tags": [
+          "local media",
+          "newsroom",
+          "business"
+        ],
+        "seo_description": "Neighborhood newsrooms are rebuilding trust with slower reporting and direct membership."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "Designing a studio for slower, better work",
+      "slug": "designing-studio-slower-better-work",
+      "excerpt": "Three independent studios share how they structure the week to protect craft, focus and family time.",
+      "publish": true,
+      "data": {
+        "excerpt": "Three independent studios share how they structure the week to protect craft, focus and family time.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Fewer projects, longer horizons"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The studios we spoke to all made the same first move: they cut the number of projects they take at once. The result was not lower revenue. It was fewer rewrites and better clients."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A week with two speeds"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Most teams keep Monday and Tuesday for deep work with no calls. Wednesday and Thursday are for reviews and clients. Friday stays open for writing, archive work and planning."
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "No status meetings before noon."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "One shared review document instead of scattered feedback."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "A written brief before any estimate leaves the studio."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Slower does not mean less ambitious. It means the work gets the time it needs."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Protecting attention is a practical skill. The studios that stick with it say the calendar stops feeling like a slot machine."
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:studio}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "lifestyle",
+        "tags": [
+          "design",
+          "studio",
+          "work"
+        ],
+        "seo_description": "Independent design studios share how they protect focus and craft with a slower weekly rhythm."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "What coastal cities are learning about resilience",
+      "slug": "coastal-cities-resilience",
+      "excerpt": "From living shorelines to early warning networks, coastal towns are moving from reaction to preparation.",
+      "publish": true,
+      "data": {
+        "excerpt": "From living shorelines to early warning networks, coastal towns are moving from reaction to preparation.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Preparing for the ordinary flood"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "For decades, coastal planning focused on the rare storm. Today, many towns spend their energy on the ordinary high tide that closes a lane or floods a ground floor every month."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The most effective projects are modest: permeable pavements, raised utility cabinets and neighborhood groups with a clear phone tree."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Three lessons from the shoreline"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Share flood data in plain language and publish it on a regular schedule."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Fund maintenance in the same budget as construction."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Work with the people who already run the harbor, the library and the schools."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Resilience is less about a wall at the edge of town and more about how quickly a street returns to normal."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Towns that communicate early report less confusion and faster recovery. The lesson for inland cities is direct: preparation is a public service, not a one-off project."
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:coast}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "world",
+        "tags": [
+          "climate",
+          "cities",
+          "coast"
+        ],
+        "seo_description": "Coastal towns are moving from emergency response to daily resilience planning."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "Inside the new wave of independent hardware",
+      "slug": "new-wave-independent-hardware",
+      "excerpt": "Small teams are shipping repairable devices by staying close to their supply chain and close to their first customers.",
+      "publish": true,
+      "data": {
+        "excerpt": "Small teams are shipping repairable devices by staying close to their supply chain and close to their first customers.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Built to be opened"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A new generation of hardware teams designs for repair from the first sketch. Screws replace glue, parts are labeled and spare boards stay in stock."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Why small batches work"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Feedback arrives before the tooling is finalized."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Inventory risk stays low while the design matures."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Customers become collaborators instead of an audience."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The companies that last are not necessarily the fastest. They are the ones that can explain where every component comes from and how to fix it five years from now."
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "The spec sheet is a promise. The repair guide is proof that you meant it."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:hardware}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "technology",
+        "tags": [
+          "hardware",
+          "startups",
+          "technology"
+        ],
+        "seo_description": "Independent hardware teams ship repairable devices by staying close to supply chains and early customers."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "Markets shift as small brands go direct",
+      "slug": "markets-small-brands-direct",
+      "excerpt": "Independent makers are mixing weekend markets with simple online shops to build loyal, local followings.",
+      "publish": true,
+      "data": {
+        "excerpt": "Independent makers are mixing weekend markets with simple online shops to build loyal, local followings.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The stall is the storefront"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "For many small brands, a weekend market does more than generate sales. It is a live focus group where packaging, pricing and product names get tested in real time."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Online shops then keep the relationship going with a short newsletter and a simple reorder flow."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "What sells first"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "One clear signature product instead of a long catalog."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Seasonal bundles that are easy to carry home."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "A short story about who made the product and where."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "People do not need another shop. They want to know whose work they are buying."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The mix of physical markets and direct sales keeps overhead low and feedback fast. For small teams, that is often enough to grow at a healthy pace."
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:market}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "business",
+        "tags": [
+          "retail",
+          "brands",
+          "market"
+        ],
+        "seo_description": "Independent brands combine weekend markets and direct online sales to grow local followings."
+      }
+    },
+    {
+      "type": "articles",
+      "title": "A weekend guide to the quieter side of the city",
+      "slug": "weekend-guide-quieter-side-city",
+      "excerpt": "Early mornings, neighborhood bakeries and small museums: a different pace for a familiar city.",
+      "publish": true,
+      "data": {
+        "excerpt": "Early mornings, neighborhood bakeries and small museums: a different pace for a familiar city.",
+        "body": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 2
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Start before the crowds"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "The quietest hour in most cities is the first one after sunrise. A short walk along the river or the old market square gives you the city without the queue."
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "attrs": {
+                "level": 3
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "A simple route"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Breakfast at a neighborhood bakery before eight."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "A small museum or archive in the late morning."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "An afternoon walk through residential streets with no itinerary."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Dinner close to where you are staying, not across town."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Leave gaps in the plan. The best part of a slower weekend is the unscheduled hour that turns into a long conversation."
+                }
+              ]
+            },
+            {
+              "type": "blockquote",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Travel is better when you stop trying to collect every highlight."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "featured_image": "{{asset:city}}",
+        "author": "{{entry:authors/giulia-ferri}}",
+        "section": "culture",
+        "tags": [
+          "travel",
+          "city",
+          "culture"
+        ],
+        "seo_description": "A weekend itinerary that favors early mornings, neighborhood bakeries and small museums."
+      }
+    }
+  ]
+}

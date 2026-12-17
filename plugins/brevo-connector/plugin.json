@@ -1,0 +1,51 @@
+{
+  "slug": "brevo-connector",
+  "name": "Brevo Connector",
+  "version": "1.0.0",
+  "description": "Add contacts from Quillr forms to Brevo and optionally subscribe them to a list.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "send",
+  "categories": ["email", "marketing"],
+  "tags": ["brevo", "newsletter", "leads"],
+  "featured": true,
+  "capabilities": ["connector", "email"],
+  "connector": "brevo",
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "Brevo API key",
+      "label_it": "Chiave API Brevo",
+      "type": "password",
+      "required": true,
+      "help": "Create an API key in Brevo under SMTP and API, API keys.",
+      "help_it": "Crea una chiave API in Brevo sotto SMTP e API, Chiavi API."
+    },
+    {
+      "key": "list_id",
+      "label": "List ID",
+      "label_it": "ID lista",
+      "type": "number",
+      "help": "Optional. Add each contact to this Brevo list.",
+      "help_it": "Opzionale. Aggiunge ogni contatto a questa lista Brevo."
+    },
+    {
+      "key": "sync_leads",
+      "label": "Sync new form leads",
+      "label_it": "Sincronizza i nuovi lead dei form",
+      "type": "boolean",
+      "default": true,
+      "help": "When off, the plugin stays enabled but does not send new submissions.",
+      "help_it": "Se disattivato, il plugin resta attivo ma non invia nuove richieste."
+    },
+    {
+      "key": "api_base",
+      "label": "API base URL",
+      "label_it": "URL base API",
+      "type": "url",
+      "default": "https://api.brevo.com",
+      "help": "Leave the default unless you use a proxy or sandbox.",
+      "help_it": "Lascia il valore predefinito salvo tu usi un proxy o una sandbox."
+    }
+  ]
+}

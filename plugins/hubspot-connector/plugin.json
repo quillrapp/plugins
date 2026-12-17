@@ -1,0 +1,43 @@
+{
+  "slug": "hubspot-connector",
+  "name": "HubSpot Connector",
+  "version": "1.0.0",
+  "description": "Send contacts from Quillr forms to HubSpot CRM as leads with name, email, phone and company.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "magnet",
+  "categories": ["crm", "marketing"],
+  "tags": ["hubspot", "crm", "leads"],
+  "featured": true,
+  "capabilities": ["connector", "crm"],
+  "connector": "hubspot",
+  "settings": [
+    {
+      "key": "access_token",
+      "label": "Private app access token",
+      "label_it": "Token di accesso app privata",
+      "type": "password",
+      "required": true,
+      "help": "Create a HubSpot private app with the crm.objects.contacts.read and crm.objects.contacts.write scopes.",
+      "help_it": "Crea un'app privata HubSpot con gli scope crm.objects.contacts.read e crm.objects.contacts.write."
+    },
+    {
+      "key": "sync_leads",
+      "label": "Sync new form leads",
+      "label_it": "Sincronizza i nuovi lead dei form",
+      "type": "boolean",
+      "default": true,
+      "help": "When off, the plugin stays enabled but does not send new submissions.",
+      "help_it": "Se disattivato, il plugin resta attivo ma non invia nuove richieste."
+    },
+    {
+      "key": "api_base",
+      "label": "API base URL",
+      "label_it": "URL base API",
+      "type": "url",
+      "default": "https://api.hubapi.com",
+      "help": "Leave the default unless you use a proxy or sandbox.",
+      "help_it": "Lascia il valore predefinito salvo tu usi un proxy o una sandbox."
+    }
+  ]
+}

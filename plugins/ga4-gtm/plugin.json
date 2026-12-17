@@ -1,0 +1,40 @@
+{
+  "slug": "ga4-gtm",
+  "name": "GA4 and GTM",
+  "version": "1.0.0",
+  "description": "Add Google Analytics 4 and Google Tag Manager tags to public pages using your own measurement and container IDs.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "bar-chart-3",
+  "categories": ["analytics", "marketing"],
+  "tags": ["google analytics", "ga4", "gtm", "tag manager"],
+  "featured": false,
+  "capabilities": ["tracking"],
+  "head": "head.html",
+  "body": "body.html",
+  "settings": [
+    {
+      "key": "measurement_id",
+      "label": "GA4 measurement ID",
+      "label_it": "ID di misurazione GA4",
+      "type": "text",
+      "placeholder": "G-XXXXXXXXXX",
+      "help": "Leave empty if you only use Google Tag Manager.",
+      "help_it": "Lascia vuoto se usi solo Google Tag Manager."
+    },
+    {
+      "key": "gtm_id",
+      "label": "GTM container ID",
+      "label_it": "ID contenitore GTM",
+      "type": "text",
+      "placeholder": "GTM-XXXXXXX",
+      "help": "Leave empty if you only use GA4.",
+      "help_it": "Lascia vuoto se usi solo GA4."
+    }
+  ],
+  "csp": {
+    "script": ["https://www.googletagmanager.com"],
+    "connect": ["https://www.google-analytics.com", "https://region1.google-analytics.com", "https://www.googletagmanager.com"],
+    "frame": ["https://www.googletagmanager.com"]
+  }
+}

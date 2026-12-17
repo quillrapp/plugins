@@ -1,0 +1,33 @@
+{
+  "slug": "internal-analytics",
+  "name": "Internal Analytics",
+  "version": "1.0.0",
+  "description": "Privacy-friendly first-party analytics with charts, top pages, referrers, locales and lead insights. No Google tag or external script.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "activity",
+  "categories": ["analytics"],
+  "tags": ["analytics", "privacy", "insights"],
+  "featured": true,
+  "capabilities": ["analytics"],
+  "settings": [
+    {
+      "key": "respect_dnt",
+      "label": "Respect Do Not Track and Global Privacy Control",
+      "label_it": "Rispetta Do Not Track e Global Privacy Control",
+      "type": "boolean",
+      "default": true,
+      "help": "Skip pageview counting when the browser sends DNT or Sec-GPC.",
+      "help_it": "Non conta le visualizzazioni quando il browser invia DNT o Sec-GPC."
+    },
+    {
+      "key": "exclude_paths",
+      "label": "Excluded path prefixes",
+      "label_it": "Prefissi di percorso esclusi",
+      "type": "textarea",
+      "placeholder": "/search\n/preview",
+      "help": "One prefix per line. Paths that start with these prefixes are not counted.",
+      "help_it": "Un prefisso per riga. I percorsi che iniziano con questi prefissi non vengono contati."
+    }
+  ]
+}

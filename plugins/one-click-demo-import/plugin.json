@@ -1,0 +1,22 @@
+{
+  "slug": "one-click-demo-import",
+  "name": "One Click Demo Import",
+  "version": "1.0.0",
+  "description": "Create a complete set of demo articles, pages, an author profile and images so you can preview your site with real content.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "layout-template",
+  "categories": [
+    "content"
+  ],
+  "tags": [
+    "demo",
+    "starter content",
+    "onboarding"
+  ],
+  "featured": true,
+  "capabilities": [
+    "demo-import"
+  ],
+  "demo": "demo.json"
+}
