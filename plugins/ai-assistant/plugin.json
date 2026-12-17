@@ -1,0 +1,72 @@
+{
+  "slug": "ai-assistant",
+  "name": "AI Assistant",
+  "version": "1.0.0",
+  "description": "Bring AI writing suggestions into every textarea and rich text editor with OpenAI, Groq, DeepSeek or Anthropic Claude.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "sparkles",
+  "categories": ["content", "editorial"],
+  "tags": ["ai", "writing", "editor", "openai", "claude"],
+  "featured": true,
+  "capabilities": ["ai"],
+  "settings": [
+    {
+      "key": "provider",
+      "label": "Provider",
+      "label_it": "Provider",
+      "type": "select",
+      "required": true,
+      "default": "openai",
+      "options": [
+        {"label": "OpenAI", "value": "openai"},
+        {"label": "Groq", "value": "groq"},
+        {"label": "DeepSeek", "value": "deepseek"},
+        {"label": "Anthropic Claude", "value": "anthropic"}
+      ],
+      "help": "Choose the AI platform that receives the requests.",
+      "help_it": "Scegli la piattaforma AI che riceve le richieste."
+    },
+    {
+      "key": "api_key",
+      "label": "API key",
+      "label_it": "Chiave API",
+      "type": "password",
+      "required": true,
+      "help": "Stored encrypted on the server. It is never sent to the browser or included in page output.",
+      "help_it": "Salvata cifrata sul server. Non viene mai inviata al browser o inclusa nell'output delle pagine."
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "label_it": "Modello",
+      "type": "text",
+      "placeholder": "Leave empty for the provider default",
+      "help": "Defaults: OpenAI gpt-4o-mini, Groq llama-3.3-70b-versatile, DeepSeek deepseek-chat, Anthropic claude-sonnet-4-5.",
+      "help_it": "Predefiniti: OpenAI gpt-4o-mini, Groq llama-3.3-70b-versatile, DeepSeek deepseek-chat, Anthropic claude-sonnet-4-5."
+    },
+    {
+      "key": "base_url",
+      "label": "API base URL",
+      "label_it": "URL base API",
+      "type": "url",
+      "help": "Optional. Use a proxy or compatible endpoint, for example https://api.openai.com/v1. Leave empty for the provider default.",
+      "help_it": "Opzionale. Usa un proxy o un endpoint compatibile, per esempio https://api.openai.com/v1. Lascia vuoto per il predefinito del provider."
+    },
+    {
+      "key": "default_tone",
+      "label": "Default tone",
+      "label_it": "Tono predefinito",
+      "type": "select",
+      "default": "neutral",
+      "options": [
+        {"label": "Neutral", "value": "neutral"},
+        {"label": "Professional", "value": "professional"},
+        {"label": "Friendly", "value": "friendly"},
+        {"label": "Persuasive", "value": "persuasive"}
+      ],
+      "help": "Used when an editor does not pick a tone in the AI panel.",
+      "help_it": "Usato quando un editor non sceglie un tono nel pannello AI."
+    }
+  ]
+}

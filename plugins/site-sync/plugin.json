@@ -1,0 +1,58 @@
+{
+  "slug": "site-sync",
+  "name": "Site Sync",
+  "version": "1.0.0",
+  "description": "Push or pull published entries, content types, relations and media between two public Quillr instances over the Content API.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "arrow-left-right",
+  "categories": ["content", "tools"],
+  "tags": ["sync", "transfer", "push", "pull", "migration"],
+  "featured": true,
+  "capabilities": ["sync"],
+  "settings": [
+    {
+      "key": "remote_url",
+      "label": "Remote Quillr URL",
+      "label_it": "URL Quillr remoto",
+      "type": "url",
+      "required": true,
+      "placeholder": "https://other-site.example",
+      "help": "Public base URL of the other Quillr instance. Do not include /admin or /api/v1.",
+      "help_it": "URL base pubblico dell'altra istanza Quillr. Non includere /admin o /api/v1."
+    },
+    {
+      "key": "remote_token",
+      "label": "Remote API token",
+      "label_it": "Token API remoto",
+      "type": "password",
+      "required": true,
+      "help": "Create a token on the remote site under Settings, API tokens with read and write scopes. Stored encrypted.",
+      "help_it": "Crea un token sul sito remoto in Impostazioni, Token API con scope read e write. Salvato cifrato."
+    },
+    {
+      "key": "content_types",
+      "label": "Content types",
+      "label_it": "Tipi di contenuto",
+      "type": "textarea",
+      "placeholder": "articles, pages",
+      "help": "Optional comma or newline separated UIDs. Leave empty to sync every collection type. Related types are included automatically.",
+      "help_it": "UID opzionali separati da virgola o nuova riga. Lascia vuoto per sincronizzare tutti i tipi collezione. I tipi collegati vengono inclusi automaticamente."
+    },
+    {
+      "key": "conflict_policy",
+      "label": "Conflict policy",
+      "label_it": "Politica conflitti",
+      "type": "select",
+      "required": true,
+      "default": "newest",
+      "options": [
+        {"label": "Keep newest", "value": "newest"},
+        {"label": "Overwrite target", "value": "overwrite"},
+        {"label": "Skip existing", "value": "skip_existing"}
+      ],
+      "help": "Keep newest compares updated_at timestamps before writing. Overwrite always replaces the target entry. Skip existing only creates missing entries.",
+      "help_it": "Keep newest confronta updated_at prima di scrivere. Overwrite sostituisce sempre la voce di destinazione. Skip existing crea solo le voci mancanti."
+    }
+  ]
+}

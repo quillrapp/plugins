@@ -1,0 +1,40 @@
+{
+  "slug": "meta-pixel",
+  "name": "Meta Pixel",
+  "version": "1.0.0",
+  "description": "Add the Meta Pixel base code to every public page to track PageView events for Meta Ads.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "megaphone",
+  "categories": ["analytics", "marketing"],
+  "tags": ["meta", "facebook", "pixel", "tracking", "ads"],
+  "featured": true,
+  "capabilities": ["embed", "tracking"],
+  "head": "head.html",
+  "body": "body.html",
+  "settings": [
+    {
+      "key": "pixel_id",
+      "label": "Pixel ID",
+      "label_it": "ID pixel",
+      "type": "text",
+      "required": true,
+      "placeholder": "123456789012345",
+      "help": "Find it in Meta Events Manager under Data Sources, your pixel, Settings.",
+      "help_it": "Lo trovi in Meta Events Manager sotto Origini dati, il tuo pixel, Impostazioni."
+    },
+    {
+      "key": "noscript",
+      "label": "Include noscript fallback",
+      "label_it": "Includi fallback noscript",
+      "type": "boolean",
+      "default": true,
+      "help": "Adds the noscript image event for visitors without JavaScript.",
+      "help_it": "Aggiunge l'evento immagine noscript per i visitatori senza JavaScript."
+    }
+  ],
+  "csp": {
+    "script": ["https://connect.facebook.net"],
+    "connect": ["https://www.facebook.com", "https://connect.facebook.net"]
+  }
+}

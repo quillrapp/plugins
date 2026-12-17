@@ -10,9 +10,18 @@
       "license": "MIT",
       "icon": "chart-line",
       "path": "plugins/11metrics",
-      "categories": ["analytics", "marketing"],
-      "tags": ["11metrics", "pixel", "attribution"],
-      "capabilities": ["embed"],
+      "categories": [
+        "analytics",
+        "marketing"
+      ],
+      "tags": [
+        "11metrics",
+        "pixel",
+        "attribution"
+      ],
+      "capabilities": [
+        "embed"
+      ],
       "featured": true
     },
     {
@@ -24,9 +33,17 @@
       "license": "MIT",
       "icon": "layout-template",
       "path": "plugins/one-click-demo-import",
-      "categories": ["content"],
-      "tags": ["demo", "starter content", "onboarding"],
-      "capabilities": ["demo-import"],
+      "categories": [
+        "content"
+      ],
+      "tags": [
+        "demo",
+        "starter content",
+        "onboarding"
+      ],
+      "capabilities": [
+        "demo-import"
+      ],
       "featured": true
     },
     {
@@ -38,9 +55,19 @@
       "license": "MIT",
       "icon": "magnet",
       "path": "plugins/hubspot-connector",
-      "categories": ["crm", "marketing"],
-      "tags": ["hubspot", "crm", "leads"],
-      "capabilities": ["connector", "crm"],
+      "categories": [
+        "crm",
+        "marketing"
+      ],
+      "tags": [
+        "hubspot",
+        "crm",
+        "leads"
+      ],
+      "capabilities": [
+        "connector",
+        "crm"
+      ],
       "featured": true
     },
     {
@@ -52,9 +79,19 @@
       "license": "MIT",
       "icon": "send",
       "path": "plugins/brevo-connector",
-      "categories": ["email", "marketing"],
-      "tags": ["brevo", "newsletter", "leads"],
-      "capabilities": ["connector", "email"],
+      "categories": [
+        "email",
+        "marketing"
+      ],
+      "tags": [
+        "brevo",
+        "newsletter",
+        "leads"
+      ],
+      "capabilities": [
+        "connector",
+        "email"
+      ],
       "featured": true
     },
     {
@@ -66,9 +103,19 @@
       "license": "MIT",
       "icon": "bar-chart-3",
       "path": "plugins/ga4-gtm",
-      "categories": ["analytics", "marketing"],
-      "tags": ["google analytics", "ga4", "gtm", "tag manager"],
-      "capabilities": ["tracking"],
+      "categories": [
+        "analytics",
+        "marketing"
+      ],
+      "tags": [
+        "google analytics",
+        "ga4",
+        "gtm",
+        "tag manager"
+      ],
+      "capabilities": [
+        "tracking"
+      ],
       "featured": false
     },
     {
@@ -80,9 +127,93 @@
       "license": "MIT",
       "icon": "activity",
       "path": "plugins/internal-analytics",
-      "categories": ["analytics"],
-      "tags": ["analytics", "privacy", "insights"],
-      "capabilities": ["analytics"],
+      "categories": [
+        "analytics"
+      ],
+      "tags": [
+        "analytics",
+        "privacy",
+        "insights"
+      ],
+      "capabilities": [
+        "analytics"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "ai-assistant",
+      "name": "AI Assistant",
+      "version": "1.0.0",
+      "description": "Bring AI writing suggestions into every textarea and rich text editor with OpenAI, Groq, DeepSeek or Anthropic Claude.",
+      "author": "Quillr",
+      "license": "MIT",
+      "icon": "sparkles",
+      "path": "plugins/ai-assistant",
+      "categories": [
+        "content",
+        "editorial"
+      ],
+      "tags": [
+        "ai",
+        "writing",
+        "editor",
+        "openai",
+        "claude"
+      ],
+      "capabilities": [
+        "ai"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "meta-pixel",
+      "name": "Meta Pixel",
+      "version": "1.0.0",
+      "description": "Add the Meta Pixel base code to every public page to track PageView events for Meta Ads.",
+      "author": "Quillr",
+      "license": "MIT",
+      "icon": "megaphone",
+      "path": "plugins/meta-pixel",
+      "categories": [
+        "analytics",
+        "marketing"
+      ],
+      "tags": [
+        "meta",
+        "facebook",
+        "pixel",
+        "tracking",
+        "ads"
+      ],
+      "capabilities": [
+        "embed",
+        "tracking"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "site-sync",
+      "name": "Site Sync",
+      "version": "1.0.0",
+      "description": "Push or pull published entries, content types, relations and media between two public Quillr instances over the Content API.",
+      "author": "Quillr",
+      "license": "MIT",
+      "icon": "arrow-left-right",
+      "path": "plugins/site-sync",
+      "categories": [
+        "content",
+        "tools"
+      ],
+      "tags": [
+        "sync",
+        "transfer",
+        "push",
+        "pull",
+        "migration"
+      ],
+      "capabilities": [
+        "sync"
+      ],
       "featured": true
     }
   ]
