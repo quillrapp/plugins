@@ -19,6 +19,16 @@ When the plugin is enabled, every entry editor shows a Clone and Translate block
 
 The clone is built from the last saved version of the entry; unsaved changes are not included.
 
+## Bulk clone and translate
+
+In any content type list, select entries with the row checkboxes and click Clone and Translate in the black bulk action bar. Choose the target language and the same title and content translation options.
+
+- Every selected entry is copied as a draft in the target language inside its own translation group. Nothing is published automatically.
+- Entries already in the target language are skipped.
+- Entries that already have a translation in the target language are skipped, so repeating the same batch does not create duplicates.
+- A result banner shows created, skipped and failed counts with reasons for failures.
+- Up to 200 entries can be processed in one bulk run. Translation requests run with a small worker pool.
+
 ## What is translated
 
 - Entry title when Translate title is on.
