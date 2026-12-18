@@ -215,6 +215,31 @@
         "sync"
       ],
       "featured": true
+    },
+    {
+      "slug": "clone-translate",
+      "name": "Clone and Translate",
+      "version": "1.0.0",
+      "description": "Clone any entry into another locale and translate its title, text, rich text and tags with OpenAI, Groq, DeepSeek, Anthropic Claude or the active AI Assistant settings.",
+      "author": "Quillr",
+      "license": "MIT",
+      "icon": "languages",
+      "path": "plugins/clone-translate",
+      "categories": [
+        "content",
+        "editorial"
+      ],
+      "tags": [
+        "clone",
+        "translate",
+        "translation",
+        "multilingual",
+        "ai"
+      ],
+      "capabilities": [
+        "clone"
+      ],
+      "featured": true
     }
   ]
 }

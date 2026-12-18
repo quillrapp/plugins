@@ -15,6 +15,7 @@ Official plugin repository for Quillr. Quillr reads `catalog.json` from this rep
 | AI Assistant | `ai-assistant` | AI writing actions and inline suggestions in rich text editors and textareas. |
 | Meta Pixel | `meta-pixel` | Adds the Meta Pixel base code and PageView event to public pages. |
 | Site Sync | `site-sync` | Push or pull entries, content types, relations and media between Quillr instances. |
+| Clone and Translate | `clone-translate` | Clone any entry into another locale and translate its title, text, rich text and tags. |
 
 ## Repository layout
 
@@ -35,7 +36,7 @@ Each entry in `catalog.json` declares `slug`, `name`, `version`, `description`, 
 ## Manifest fields
 
 - `slug`, `name`, `version`, `description`, `author`, `license`, `icon`: identity and display.
-- `capabilities`: list of `embed`, `tracking`, `connector`, `crm`, `email`, `analytics`, `demo-import`, `ai`, `sync`.
+- `capabilities`: list of `embed`, `tracking`, `connector`, `crm`, `email`, `analytics`, `demo-import`, `ai`, `sync`, `clone`.
 - `connector`: `hubspot` or `brevo`. Quillr queues a connector job on each new public form submission.
 - `head` and `body`: relative `.html` templates rendered with Go `html/template` using non-secret settings as values.
 - `demo`: relative `.json` dataset with `assets`, `content_types` and `entries`.

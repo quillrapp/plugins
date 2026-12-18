@@ -1,0 +1,56 @@
+{
+  "slug": "clone-translate",
+  "name": "Clone and Translate",
+  "version": "1.0.0",
+  "description": "Clone any entry into another locale and translate its title, text, rich text and tags with OpenAI, Groq, DeepSeek, Anthropic Claude or the active AI Assistant settings.",
+  "author": "Quillr",
+  "license": "MIT",
+  "icon": "languages",
+  "categories": ["content", "editorial"],
+  "tags": ["clone", "translate", "translation", "multilingual", "ai"],
+  "featured": true,
+  "capabilities": ["clone"],
+  "settings": [
+    {
+      "key": "provider",
+      "label": "Translation provider",
+      "label_it": "Provider di traduzione",
+      "type": "select",
+      "default": "ai",
+      "options": [
+        {"label": "Use AI Assistant plugin settings", "value": "ai"},
+        {"label": "OpenAI", "value": "openai"},
+        {"label": "Groq", "value": "groq"},
+        {"label": "DeepSeek", "value": "deepseek"},
+        {"label": "Anthropic Claude", "value": "anthropic"}
+      ],
+      "help": "Use AI Assistant settings when the AI Assistant plugin is enabled, or choose a provider and enter an API key below.",
+      "help_it": "Usa le impostazioni del plugin AI Assistant quando è attivo, oppure scegli un provider e inserisci una chiave API qui sotto."
+    },
+    {
+      "key": "api_key",
+      "label": "API key",
+      "label_it": "Chiave API",
+      "type": "password",
+      "help": "Required when a provider is selected above. Leave empty when using AI Assistant settings or when only cloning without translation.",
+      "help_it": "Richiesta quando sopra è selezionato un provider. Lascia vuoto se usi le impostazioni di AI Assistant o se vuoi solo clonare senza tradurre."
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "label_it": "Modello",
+      "type": "text",
+      "placeholder": "Leave empty for the provider default",
+      "help": "Defaults: OpenAI gpt-4o-mini, Groq llama-3.3-70b-versatile, DeepSeek deepseek-chat, Anthropic claude-sonnet-4-5.",
+      "help_it": "Predefiniti: OpenAI gpt-4o-mini, Groq llama-3.3-70b-versatile, DeepSeek deepseek-chat, Anthropic claude-sonnet-4-5."
+    },
+    {
+      "key": "base_url",
+      "label": "API base URL",
+      "label_it": "URL base API",
+      "type": "url",
+      "help": "Optional. Use a proxy or compatible endpoint, for example https://api.openai.com/v1. Leave empty for the provider default.",
+      "help_it": "Opzionale. Usa un proxy o un endpoint compatibile, per esempio https://api.openai.com/v1. Lascia vuoto per il predefinito del provider."
+    }
+  ]
+}

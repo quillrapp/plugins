@@ -1,0 +1,48 @@
+# Clone and Translate
+
+Clones any entry into another locale and translates it, linking the new entry as a translation of the source.
+
+## Where it appears
+
+When the plugin is enabled, every entry editor shows a Clone and Translate block in the Locale panel. It works with any content type, collection or single, built in or custom.
+
+## Workflow
+
+1. Open any entry and click Clone and translate in the Locale panel.
+2. Choose the target locale. Only other locales enabled on the site are listed.
+3. Pick options:
+   - Translate title: translates the title and derives the slug from the translated title.
+   - Translate content fields: translates rich text text nodes, text fields and tags. Repeater rows are handled recursively.
+   - Publish immediately: publishes the new translation right away. Leave off to review it as a draft first.
+   - Translation instructions: optional tone, glossary or names to keep unchanged.
+4. Submit. Quillr creates the translation in the same translation group and opens it in the editor.
+
+The clone is built from the last saved version of the entry; unsaved changes are not included.
+
+## What is translated
+
+- Entry title when Translate title is on.
+- Text fields such as excerpt, SEO title and SEO description.
+- Rich text text nodes, preserving headings, marks, links, lists, images, embeds and structure. Image alt text and captions are translated too.
+- Tags (translated label strings).
+- Repeater text and rich text sub-fields.
+
+Copied unchanged: select values, numbers, dates, booleans, JSON fields, media references, relations and the featured image. Empty values are left empty.
+
+If both Translate title and Translate content fields are off, the plugin clones the entry into the target locale without calling any translation provider, so no API key is needed.
+
+## Provider settings
+
+- Provider: use AI Assistant plugin settings when the AI Assistant plugin is enabled, or choose OpenAI, Groq, DeepSeek or Anthropic Claude and enter an API key here.
+- API key: encrypted at rest and never returned to the browser. Optional when using AI Assistant settings or clone-only mode.
+- Model: optional. Defaults: `gpt-4o-mini`, `llama-3.3-70b-versatile`, `deepseek-chat`, `claude-sonnet-4-5`.
+- API base URL: optional proxy or compatible endpoint.
+
+Translations are requested in batches as JSON arrays. The model is instructed to preserve placeholders, URLs, emails, brand names and numbers and to return the same number of strings in order. A mismatched or unreadable response fails the operation without creating a partial clone.
+
+## Permissions and limits
+
+- Creating a translation respects the current user's permission to create entries of that content type.
+- Publishing immediately requires publish permission for that content type.
+- Instructions are limited to 600 characters.
+- The target locale must be enabled on the site and differ from the source locale.
