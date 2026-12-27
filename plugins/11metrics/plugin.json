@@ -1,7 +1,7 @@
 {
   "slug": "11metrics",
   "name": "11metrics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Add the 11metrics pixel to every public page to track pageviews, attribution and conversions.",
   "author": "Quillr",
   "license": "MIT",
@@ -11,6 +11,8 @@
   "featured": true,
   "capabilities": ["embed"],
   "head": "head.html",
+  "admin": "admin.html",
+  "min_core_version": "0.6.0",
   "settings": [
     {
       "key": "pixel_id",

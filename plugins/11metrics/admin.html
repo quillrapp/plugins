@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>11metrics</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      The pixel script is injected into the head of every public page. Pageviews and attribution are stored in your 11metrics workspace.
+    </div>
+  </div>
+
+  <div id="state" style="font-size:13px;color:#6b7280">Checking configuration...</div>
+
+  <div id="summary" style="display:none">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr>
+        <th style="text-align:left;padding:4px 8px 4px 0;color:#6b7280;font-weight:500">Pixel ID</th>
+        <td id="pixel-id" style="font-family:ui-monospace,monospace;color:#111827">-</td>
+      </tr>
+      <tr>
+        <th style="text-align:left;padding:4px 8px 4px 0;color:#6b7280;font-weight:500">Script URL</th>
+        <td id="pixel-url" style="font-family:ui-monospace,monospace;color:#374151">-</td>
+      </tr>
+    </table>
+    <div id="verify" style="margin-top:10px;padding:8px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;color:#6b7280;line-height:1.6">
+      To verify the pixel works, open any public page and open the browser console. You should see the 11metrics pixel script load. Pageview events appear in your 11metrics workspace under Reports after a short delay.
+    </div>
+  </div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  Quillr.onReady(() => {
+    const v = Quillr.settings.values || {};
+    const pixelId = v.pixel_id || '';
+    if (!pixelId) {
+      $('state').textContent = 'No pixel ID saved yet. Set one under Settings and save.';
+      $('state').style.color = '#b45309';
+      return;
+    }
+    $('pixel-id').textContent = pixelId;
+    $('pixel-url').textContent = v.pixel_url || 'https://app.11metrics.ai/pixel.js';
+    $('state').style.display = 'none';
+    $('summary').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     {
       "slug": "11metrics",
       "name": "11metrics",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Add the 11metrics pixel to every public page to track pageviews, attribution and conversions.",
       "author": "Quillr",
       "license": "MIT",
@@ -22,12 +22,14 @@
       "capabilities": [
         "embed"
       ],
+      "admin": "admin.html",
+      "min_core_version": "0.6.0",
       "featured": true
     },
     {
       "slug": "one-click-demo-import",
       "name": "One Click Demo Import",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Create a complete set of demo articles, pages, an author profile and images so you can preview your site with real content.",
       "author": "Quillr",
       "license": "MIT",
@@ -44,6 +46,8 @@
       "capabilities": [
         "demo-import"
       ],
+      "admin": "admin.html",
+      "min_core_version": "0.6.0",
       "featured": true
     },
     {
@@ -97,7 +101,7 @@
     {
       "slug": "ga4-gtm",
       "name": "GA4 and GTM",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Add Google Analytics 4 and Google Tag Manager tags to public pages using your own measurement and container IDs.",
       "author": "Quillr",
       "license": "MIT",
@@ -116,6 +120,8 @@
       "capabilities": [
         "tracking"
       ],
+      "admin": "admin.html",
+      "min_core_version": "0.6.0",
       "featured": false
     },
     {
@@ -168,7 +174,7 @@
     {
       "slug": "meta-pixel",
       "name": "Meta Pixel",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Add the Meta Pixel base code to every public page to track PageView events for Meta Ads.",
       "author": "Quillr",
       "license": "MIT",
@@ -189,6 +195,8 @@
         "embed",
         "tracking"
       ],
+      "admin": "admin.html",
+      "min_core_version": "0.6.0",
       "featured": true
     },
     {

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>One Click Demo Import</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      Creates 6 published articles, 3 published pages (About, Contact, Privacy Policy), 1 author profile and 7 local demo images. Re-running the import skips entries whose type and slug already exist. It never overwrites or deletes existing content.
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button id="import-btn" style="padding:4px 12px;border:1px solid #0f766e;color:#0f766e;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
+      Run demo import
+    </button>
+    <span id="status" style="font-size:12px;color:#6b7280"></span>
+  </div>
+  <div id="result" style="margin-top:6px;font-size:12px;color:#374151;white-space:pre-wrap;font-family:ui-monospace,monospace"></div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  Quillr.onReady(() => {
+    $('import-btn').addEventListener('click', async () => {
+      $('status').textContent = 'Importing...';
+      $('result').textContent = '';
+      $('import-btn').disabled = true;
+      try {
+        const res = await Quillr.api.post('/api/admin/plugins/one-click-demo-import/demo-import', {});
+        const r = (res && res.result) || {};
+        const created = r.created || 0;
+        const published = r.published || 0;
+        const skipped = r.skipped || 0;
+        const media = r.media || 0;
+        const errors = r.errors || [];
+        $('status').textContent = 'Done.';
+        const lines = [];
+        lines.push('created:    ' + created);
+        lines.push('published:  ' + published);
+        lines.push('skipped:    ' + skipped);
+        lines.push('media:      ' + media);
+        lines.push('errors:     ' + errors.length);
+        if (errors.length) {
+          for (const e of errors.slice(0, 20)) lines.push('  - ' + e);
+        }
+        $('result').textContent = lines.join('\n');
+        Quillr.toast.success('Demo import finished', created + ' created (' + published + ' published), ' + skipped + ' skipped, ' + errors.length + ' errors.');
+      } catch (err) {
+        $('status').textContent = 'Failed: ' + (err && err.message || err);
+        Quillr.toast.error('Demo import failed', (err && err.message) || 'Unknown error');
+      } finally {
+        $('import-btn').disabled = false;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

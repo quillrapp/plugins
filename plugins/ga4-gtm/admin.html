@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>GA4 and GTM</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      If both fields are empty, no tags are printed on public pages. Set one or both to activate tracking.
+    </div>
+  </div>
+
+  <div id="state" style="font-size:13px;color:#6b7280">Checking configuration...</div>
+
+  <div id="summary" style="display:none">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr>
+        <th style="text-align:left;padding:4px 8px 4px 0;color:#6b7280;font-weight:500">GA4 measurement ID</th>
+        <td id="ga4-id" style="font-family:ui-monospace,monospace;color:#111827">-</td>
+      </tr>
+      <tr>
+        <th style="text-align:left;padding:4px 8px 4px 0;color:#6b7280;font-weight:500">GTM container ID</th>
+        <td id="gtm-id" style="font-family:ui-monospace,monospace;color:#111827">-</td>
+      </tr>
+    </table>
+    <div id="verify" style="margin-top:10px;padding:8px;border:1px solid #e5e7eb;border-radius:6px;font-size:12px;color:#6b7280;line-height:1.6">
+      Open a public page in your browser and inspect the head. You should see a Google tag (gtag.js) for GA4 and/or a GTM container script plus its noscript iframe. Google's real-time report in GA4 or the GTM container preview in GTM confirm hits are landing.
+    </div>
+  </div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  const dash = (val) => (val ? String(val) : '(not set)');
+  Quillr.onReady(() => {
+    const v = Quillr.settings.values || {};
+    const ga4 = v.measurement_id || '';
+    const gtm = v.gtm_id || '';
+    if (!ga4 && !gtm) {
+      $('state').textContent = 'No IDs saved. Set at least one (GA4 measurement ID or GTM container ID) under Settings and save. No tags will be printed until one is set.';
+      $('state').style.color = '#b45309';
+      return;
+    }
+    $('ga4-id').textContent = dash(ga4);
+    $('gtm-id').textContent = dash(gtm);
+    $('state').style.display = 'none';
+    $('summary').style.display = 'block';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "slug": "ga4-gtm",
   "name": "GA4 and GTM",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Add Google Analytics 4 and Google Tag Manager tags to public pages using your own measurement and container IDs.",
   "author": "Quillr",
   "license": "MIT",
@@ -12,6 +12,8 @@
   "capabilities": ["tracking"],
   "head": "head.html",
   "body": "body.html",
+  "admin": "admin.html",
+  "min_core_version": "0.6.0",
   "settings": [
     {
       "key": "measurement_id",
