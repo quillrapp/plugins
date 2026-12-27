@@ -68,7 +68,7 @@
         const targetLocale = (entry && entry.locale) || '';
         if (!targetLocale) { status('link-status', 'Target entry has no locale.', false); return; }
         const res = await Quillr.api.post('/api/admin/entries/' + encodeURIComponent(srcId) + '/link-translation', {
-          target_entry_id: tgtId,
+          target_id: tgtId,
           target_locale: targetLocale,
         });
         status('link-status', 'Linked. group=' + (res && res.translation_group_id || '?'), true);
