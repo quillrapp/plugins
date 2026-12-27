@@ -1,15 +1,25 @@
 {
   "slug": "internal-analytics",
   "name": "Internal Analytics",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Privacy-friendly first-party analytics with charts, top pages, referrers, locales and lead insights. No Google tag or external script.",
   "author": "Quillr",
   "license": "MIT",
   "icon": "activity",
-  "categories": ["analytics"],
-  "tags": ["analytics", "privacy", "insights"],
+  "categories": [
+    "analytics"
+  ],
+  "tags": [
+    "analytics",
+    "privacy",
+    "insights"
+  ],
+  "min_core_version": "0.6.0",
+  "admin": "admin.html",
   "featured": true,
-  "capabilities": ["analytics"],
+  "capabilities": [
+    "analytics"
+  ],
   "settings": [
     {
       "key": "respect_dnt",

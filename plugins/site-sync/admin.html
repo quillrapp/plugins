@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>Site Sync</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      Push or pull published entries between two Quillr instances over the Content API.
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    <button id="test-btn" style="padding:4px 12px;border:1px solid #0891b2;color:#0891b2;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
+      Test remote
+    </button>
+    <button id="push-btn" style="padding:4px 12px;border:1px solid #2563eb;color:#2563eb;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
+      Push to remote
+    </button>
+    <button id="pull-btn" style="padding:4px 12px;border:1px solid #16a34a;color:#16a34a;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
+      Pull from remote
+    </button>
+    <span id="status" style="font-size:12px;color:#6b7280"></span>
+  </div>
+
+  <div id="report" style="display:none;border:1px solid #e5e7eb;border-radius:6px;padding:10px;font-size:12px;color:#374151;line-height:1.7">
+    <div id="report-meta" style="margin-bottom:6px"></div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px">
+      <div><span style="color:#6b7280">Processed</span> <b id="r-processed">0</b></div>
+      <div><span style="color:#6b7280">Created</span> <b id="r-created">0</b></div>
+      <div><span style="color:#6b7280">Updated</span> <b id="r-updated">0</b></div>
+      <div><span style="color:#6b7280">Skipped</span> <b id="r-skipped">0</b></div>
+      <div><span style="color:#6b7280">Failed</span> <b id="r-failed">0</b></div>
+      <div><span style="color:#6b7280">Media</span> <b id="r-media">0</b></div>
+    </div>
+    <div id="r-errors" style="white-space:pre-wrap;color:#b91c1c"></div>
+    <div id="r-warnings" style="white-space:pre-wrap;color:#a16207;margin-top:4px"></div>
+  </div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  const set = (id, t, color) => { const el = $(id); if (!el) return; el.textContent = t; if (color) el.style.color = color; };
+  const showReport = (r) => {
+    $('report').style.display = 'block';
+    const setN = (id, n) => { const el = $(id); if (el) el.textContent = (n == null ? 0 : Number(n).toLocaleString()); };
+    set('r-processed', r.entries_processed == null ? 0 : r.entries_processed);
+    set('r-created', r.created);
+    set('r-updated', r.updated);
+    set('r-skipped', r.skipped);
+    set('r-failed', r.failed, r.failed ? '#b91c1c' : '');
+    set('r-media', r.media_transferred);
+    set('report-meta',
+      'Direction: ' + (r.direction || '-') +
+      ' · Remote: ' + (r.remote_url || '-') +
+      ' · Duration: ' + (r.duration_ms || 0) + ' ms');
+    $('r-errors').textContent = (r.errors || []).join('\n');
+    $('r-warnings').textContent = (r.warnings || []).join('\n');
+  };
+  const clearReport = () => { $('report').style.display = 'none'; };
+
+  const doTest = async () => {
+    set('status', 'Testing connection...');
+    clearReport();
+    try {
+      await Quillr.api.post('/api/admin/plugins/site-sync/test-connection', {});
+      set('status', 'Connection OK.', '#15803d');
+      Quillr.toast.success('Site sync remote reachable');
+    } catch (err) {
+      set('status', 'Failed: ' + (err && err.message || err), '#b91c1c');
+      Quillr.toast.error('Site sync test failed', (err && err.message) || 'Unknown error');
+    }
+  };
+  const doSync = async (direction) => {
+    set('status', 'Syncing ' + direction + '... this can take a while.');
+    clearReport();
+    try {
+      const res = await Quillr.api.post('/api/admin/plugins/site-sync/sync', { direction });
+      const report = res && res.report;
+      if (report) showReport(report);
+      set('status', 'Done.', '#15803d');
+      Quillr.toast.success('Sync finished', 'Created ' + (report ? report.created : 0) + ', updated ' + (report ? report.updated : 0) + '.');
+    } catch (err) {
+      set('status', 'Failed: ' + (err && err.message || err), '#b91c1c');
+      Quillr.toast.error('Sync failed', (err && err.message) || 'Unknown error');
+    }
+  };
+
+  Quillr.onReady(() => {
+    $('test-btn').addEventListener('click', doTest);
+    $('push-btn').addEventListener('click', () => doSync('push'));
+    $('pull-btn').addEventListener('click', () => doSync('pull'));
+  });
+})();
+</script>
+</body>
+</html>

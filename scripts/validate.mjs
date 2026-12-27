@@ -75,6 +75,23 @@ if (catalog) {
     checkRelativeFile(slug, 'body', manifest.body, allowedSnippetExt)
     checkRelativeFile(slug, 'demo', manifest.demo, new Set(['.json']))
 
+    // admin: optional admin.html path, same extension/relative rules as head/body.
+    checkRelativeFile(slug, 'admin', manifest.admin, allowedSnippetExt)
+
+    // min_core_version: optional loose semver floor (M, M.m, or M.m.p).
+    if (manifest.min_core_version !== undefined) {
+      if (typeof manifest.min_core_version !== 'string' || !/^\d+\.\d+(\.\d+)?$/.test(manifest.min_core_version)) {
+        fail(`${slug}: min_core_version must be a loose semver like 0.6.0`)
+      }
+    }
+
+    // server: optional productplugins package slug (lowercase, hyphens).
+    if (manifest.server !== undefined) {
+      if (typeof manifest.server !== 'string' || !slugRe.test(manifest.server)) {
+        fail(`${slug}: server must be a package slug like clone-translate`)
+      }
+    }
+
     if (manifest.connector && !allowedConnectors.has(manifest.connector)) {
       fail(`${slug}: unknown connector "${manifest.connector}"`)
     }

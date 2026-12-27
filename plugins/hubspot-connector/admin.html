@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>HubSpot Connector</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      Every form submission on this site is queued as a lead in HubSpot. Fields sent: email (required),
+      firstname/lastname, phone, plus <code>company</code> and <code>website</code> when the form includes them.
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+    <button id="test-btn" style="padding:4px 12px;border:1px solid #ff7a59;color:#fff;background:#ff7a59;border-radius:4px;cursor:pointer;font:inherit;color:#fff">
+      Test connection
+    </button>
+    <span id="status" style="font-size:12px;color:#6b7280"></span>
+  </div>
+
+  <div style="border:1px solid #e5e7eb;border-radius:6px;padding:8px;font-size:12px;color:#374151">
+    <div style="font-weight:600;margin-bottom:4px">Recent submissions (last 10)</div>
+    <div id="subs" style="max-height:180px;overflow-y:auto">Loading submissions...</div>
+    <div style="margin-top:6px;color:#6b7280">
+      If <code>sync_leads</code> is enabled (above) every entry in this list is queued
+      as a HubSpot lead. Use the test button to verify credentials without sending a real submission.
+    </div>
+  </div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+  Quillr.onReady(() => {
+    const v = Quillr.settings.values || {};
+    if (!v.sync_leads) {
+      $('status').textContent = 'Note: sync_leads is off. No submissions will be sent.';
+      $('status').style.color = '#a16207';
+    }
+    $('test-btn').addEventListener('click', async () => {
+      $('status').textContent = 'Testing...';
+      try {
+        const res = await Quillr.api.post('/api/admin/plugins/hubspot-connector/test-connection', {});
+        $('status').textContent = 'Ok: ' + ((res && res.message) || 'connected.');
+        $('status').style.color = '#15803d';
+        Quillr.toast.success('HubSpot connection OK');
+      } catch (err) {
+        $('status').textContent = 'Failed: ' + (err && err.message || err);
+        $('status').style.color = '#b91c1c';
+        Quillr.toast.error('HubSpot test failed', (err && err.message) || 'Unknown error');
+      }
+    });
+    Quillr.api.get('/api/admin/forms/submissions?limit=10').then((res) => {
+      const subs = (res && res.data) || [];
+      const el = $('subs');
+      if (!subs.length) {
+        el.textContent = 'No form submissions yet.';
+        return;
+      }
+      el.innerHTML = subs.map((s) => {
+        const when = new Date(s.created_at).toLocaleString();
+        const company = s.data && s.data.company ? ' · ' + esc(s.data.company) : '';
+        return '<div style="padding:4px 0;border-bottom:1px dashed #e5e7eb">' +
+          '<b>' + esc(s.name || '(no name)') + '</b> ' +
+          (s.email ? '&lt;' + esc(s.email) + '&gt;' : '') +
+          company + ' · ' + when +
+          '</div>';
+      }).join('');
+    }).catch(() => { $('subs').textContent = 'Could not load submissions.'; });
+  });
+})();
+</script>
+</body>
+</html>

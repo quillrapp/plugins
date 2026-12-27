@@ -1,15 +1,28 @@
 {
   "slug": "clone-translate",
   "name": "Clone and Translate",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Clone any entry into another locale and translate its title, text, rich text and tags with OpenAI, Groq, DeepSeek, Anthropic Claude or the active AI Assistant settings.",
   "author": "Quillr",
   "license": "MIT",
   "icon": "languages",
-  "categories": ["content", "editorial"],
-  "tags": ["clone", "translate", "translation", "multilingual", "ai"],
+  "categories": [
+    "content",
+    "editorial"
+  ],
+  "tags": [
+    "clone",
+    "translate",
+    "translation",
+    "multilingual",
+    "ai"
+  ],
+  "min_core_version": "0.6.0",
+  "admin": "admin.html",
   "featured": true,
-  "capabilities": ["clone"],
+  "capabilities": [
+    "clone"
+  ],
   "settings": [
     {
       "key": "provider",
@@ -18,11 +31,26 @@
       "type": "select",
       "default": "ai",
       "options": [
-        {"label": "Use AI Assistant plugin settings", "value": "ai"},
-        {"label": "OpenAI", "value": "openai"},
-        {"label": "Groq", "value": "groq"},
-        {"label": "DeepSeek", "value": "deepseek"},
-        {"label": "Anthropic Claude", "value": "anthropic"}
+        {
+          "label": "Use AI Assistant plugin settings",
+          "value": "ai"
+        },
+        {
+          "label": "OpenAI",
+          "value": "openai"
+        },
+        {
+          "label": "Groq",
+          "value": "groq"
+        },
+        {
+          "label": "DeepSeek",
+          "value": "deepseek"
+        },
+        {
+          "label": "Anthropic Claude",
+          "value": "anthropic"
+        }
       ],
       "help": "Use AI Assistant settings when the AI Assistant plugin is enabled, or choose a provider and enter an API key below.",
       "help_it": "Usa le impostazioni del plugin AI Assistant quando è attivo, oppure scegli un provider e inserisci una chiave API qui sotto."

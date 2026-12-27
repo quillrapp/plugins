@@ -1,15 +1,28 @@
 {
   "slug": "ai-assistant",
   "name": "AI Assistant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bring AI writing suggestions into every textarea and rich text editor with OpenAI, Groq, DeepSeek or Anthropic Claude.",
   "author": "Quillr",
   "license": "MIT",
   "icon": "sparkles",
-  "categories": ["content", "editorial"],
-  "tags": ["ai", "writing", "editor", "openai", "claude"],
+  "categories": [
+    "content",
+    "editorial"
+  ],
+  "tags": [
+    "ai",
+    "writing",
+    "editor",
+    "openai",
+    "claude"
+  ],
+  "min_core_version": "0.6.0",
+  "admin": "admin.html",
   "featured": true,
-  "capabilities": ["ai"],
+  "capabilities": [
+    "ai"
+  ],
   "settings": [
     {
       "key": "provider",
@@ -19,10 +32,22 @@
       "required": true,
       "default": "openai",
       "options": [
-        {"label": "OpenAI", "value": "openai"},
-        {"label": "Groq", "value": "groq"},
-        {"label": "DeepSeek", "value": "deepseek"},
-        {"label": "Anthropic Claude", "value": "anthropic"}
+        {
+          "label": "OpenAI",
+          "value": "openai"
+        },
+        {
+          "label": "Groq",
+          "value": "groq"
+        },
+        {
+          "label": "DeepSeek",
+          "value": "deepseek"
+        },
+        {
+          "label": "Anthropic Claude",
+          "value": "anthropic"
+        }
       ],
       "help": "Choose the AI platform that receives the requests.",
       "help_it": "Scegli la piattaforma AI che riceve le richieste."
@@ -60,10 +85,22 @@
       "type": "select",
       "default": "neutral",
       "options": [
-        {"label": "Neutral", "value": "neutral"},
-        {"label": "Professional", "value": "professional"},
-        {"label": "Friendly", "value": "friendly"},
-        {"label": "Persuasive", "value": "persuasive"}
+        {
+          "label": "Neutral",
+          "value": "neutral"
+        },
+        {
+          "label": "Professional",
+          "value": "professional"
+        },
+        {
+          "label": "Friendly",
+          "value": "friendly"
+        },
+        {
+          "label": "Persuasive",
+          "value": "persuasive"
+        }
       ],
       "help": "Used when an editor does not pick a tone in the AI panel.",
       "help_it": "Usato quando un editor non sceglie un tono nel pannello AI."

@@ -1,15 +1,27 @@
 {
   "slug": "hubspot-connector",
   "name": "HubSpot Connector",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Send contacts from Quillr forms to HubSpot CRM as leads with name, email, phone and company.",
   "author": "Quillr",
   "license": "MIT",
   "icon": "magnet",
-  "categories": ["crm", "marketing"],
-  "tags": ["hubspot", "crm", "leads"],
+  "categories": [
+    "crm",
+    "marketing"
+  ],
+  "tags": [
+    "hubspot",
+    "crm",
+    "leads"
+  ],
+  "min_core_version": "0.6.0",
+  "admin": "admin.html",
   "featured": true,
-  "capabilities": ["connector", "crm"],
+  "capabilities": [
+    "connector",
+    "crm"
+  ],
   "connector": "hubspot",
   "settings": [
     {

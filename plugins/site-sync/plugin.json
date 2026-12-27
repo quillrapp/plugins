@@ -1,15 +1,28 @@
 {
   "slug": "site-sync",
   "name": "Site Sync",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Push or pull published entries, content types, relations and media between two public Quillr instances over the Content API.",
   "author": "Quillr",
   "license": "MIT",
   "icon": "arrow-left-right",
-  "categories": ["content", "tools"],
-  "tags": ["sync", "transfer", "push", "pull", "migration"],
+  "categories": [
+    "content",
+    "tools"
+  ],
+  "tags": [
+    "sync",
+    "transfer",
+    "push",
+    "pull",
+    "migration"
+  ],
+  "min_core_version": "0.6.0",
+  "admin": "admin.html",
   "featured": true,
-  "capabilities": ["sync"],
+  "capabilities": [
+    "sync"
+  ],
   "settings": [
     {
       "key": "remote_url",
@@ -47,9 +60,18 @@
       "required": true,
       "default": "newest",
       "options": [
-        {"label": "Keep newest", "value": "newest"},
-        {"label": "Overwrite target", "value": "overwrite"},
-        {"label": "Skip existing", "value": "skip_existing"}
+        {
+          "label": "Keep newest",
+          "value": "newest"
+        },
+        {
+          "label": "Overwrite target",
+          "value": "overwrite"
+        },
+        {
+          "label": "Skip existing",
+          "value": "skip_existing"
+        }
       ],
       "help": "Keep newest compares updated_at timestamps before writing. Overwrite always replaces the target entry. Skip existing only creates missing entries.",
       "help_it": "Keep newest confronta updated_at prima di scrivere. Overwrite sostituisce sempre la voce di destinazione. Skip existing crea solo le voci mancanti."

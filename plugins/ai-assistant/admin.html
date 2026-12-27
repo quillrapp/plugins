@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body>
+  <div style="margin-bottom:8px">
+    <strong>AI Assistant</strong>
+    <div style="color:#6b7280;font-size:12px;margin-top:2px">
+      Send a minimal prompt to your provider to confirm the API key works and the request round-trips.
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button id="ping-btn" style="padding:4px 12px;border:1px solid #8b5cf6;color:#8b5cf6;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
+      Test connection
+    </button>
+    <span id="ping-status" style="font-size:12px;color:#6b7280"></span>
+  </div>
+  <div id="ping-response" style="margin-top:6px;font-size:12px;color:#374151;white-space:pre-wrap;font-family:ui-monospace,monospace"></div>
+
+<script>
+(function() {
+  const $ = (id) => document.getElementById(id);
+  Quillr.onReady(() => {
+    const v = Quillr.settings.values;
+    const keySet = !!(Quillr.settings.secrets_set && Quillr.settings.secrets_set.api_key);
+    if (!keySet) {
+      $('ping-status').textContent = 'No API key set. Save one first to test.';
+      $('ping-btn').disabled = true;
+      $('ping-btn').style.opacity = '0.5';
+    }
+    $('ping-btn').addEventListener('click', async () => {
+      const v = Quillr.settings.values;
+      $('ping-status').textContent = 'Calling ' + (v.provider || 'openai') + '...';
+      $('ping-response').textContent = '';
+      $('ping-btn').disabled = true;
+      const t0 = Date.now();
+      try {
+        const res = await Quillr.api.post('/api/admin/ai/assist', {
+          action: 'fix',
+          text: 'This is a very simple test sentence sent from the admin panel.',
+          tone: v.default_tone || 'neutral',
+        });
+        const ms = Date.now() - t0;
+        $('ping-status').textContent =
+          'Ok in ' + ms + ' ms (' + (res && res.provider || v.provider || 'openai') +
+          (res && res.model ? ', ' + res.model : '') + ')';
+        const text = res && res.suggestion;
+        $('ping-response').textContent = text ? String(text).slice(0, 400) : '(empty response)';
+        Quillr.toast.success('AI connection test passed', ms + ' ms round-trip.');
+      } catch (err) {
+        $('ping-status').textContent = 'Failed: ' + (err && err.message || err);
+        Quillr.toast.error('AI connection test failed', (err && err.message) || 'Unknown error');
+      } finally {
+        $('ping-btn').disabled = false;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
