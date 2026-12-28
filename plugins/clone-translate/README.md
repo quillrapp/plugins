@@ -1,10 +1,10 @@
 # Clone and Translate
 
-Clones any entry into another locale and translates it, linking the new entry as a translation of the source.
+Clones any entry into another locale and translates it, linking the new entry as a translation of the source. Also links two existing entries as translations of each other.
 
 ## Where it appears
 
-When the plugin is enabled, every entry editor shows a Clone and Translate block in the Locale panel. It works with any content type, collection or single, built in or custom.
+When the plugin is enabled, every entry editor shows a Clone and Translate block in the Locale panel. It works with any content type, collection or single, built in or custom. The Locale panel also lists the entry's linked translations.
 
 ## Workflow
 
@@ -12,12 +12,22 @@ When the plugin is enabled, every entry editor shows a Clone and Translate block
 2. Choose the target locale. Only other locales enabled on the site are listed.
 3. Pick options:
    - Translate title: translates the title and derives the slug from the translated title.
-   - Translate content fields: translates rich text text nodes, text fields and tags. Repeater rows are handled recursively.
+   - Translate content fields: translates rich text text nodes, text fields and tags. Repeater rows are handled recursively. A field picker lets you limit translation to specific fields.
    - Publish immediately: publishes the new translation right away. Leave off to review it as a draft first.
    - Translation instructions: optional tone, glossary or names to keep unchanged.
 4. Submit. Quillr creates the translation in the same translation group and opens it in the editor.
 
 The clone is built from the last saved version of the entry; unsaved changes are not included.
+
+## Link existing entries
+
+The second mode in the Clone and Translate modal links two entries that already exist as translations of each other. Pick the target locale, choose an existing entry of the same type in that locale, and confirm. Both entries join the same translation group; no content is copied.
+
+The plugin's admin panel (Plugins, Clone and Translate, Configure) offers the same link action with content type, source and target pickers.
+
+## Changing the locale of an entry
+
+The locale of an entry is an editable field: switch the locale tab in the editor and save, and the same entry becomes that language version. Changing the locale of a linked entry unties it from its translation group; re-link it from the clone modal if needed.
 
 ## Bulk clone and translate
 

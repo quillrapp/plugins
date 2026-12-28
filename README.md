@@ -15,7 +15,7 @@ Official plugin repository for Quillr. Quillr reads `catalog.json` from this rep
 | AI Assistant | `ai-assistant` | AI writing actions and inline suggestions in rich text editors and textareas. |
 | Meta Pixel | `meta-pixel` | Adds the Meta Pixel base code and PageView event to public pages. |
 | Site Sync | `site-sync` | Push or pull entries, content types, relations and media between Quillr instances. |
-| Clone and Translate | `clone-translate` | Clone any entry into another locale and translate its title, text, rich text and tags. |
+| Clone and Translate | `clone-translate` | Clone any entry into another locale and translate its title, text, rich text and tags, or link two existing entries as translations of each other. |
 
 ## Repository layout
 
@@ -24,6 +24,7 @@ catalog.json                 marketplace index read by Quillr
 plugins/<slug>/plugin.json   plugin manifest
 plugins/<slug>/head.html     optional snippet inserted before </head>
 plugins/<slug>/body.html     optional snippet inserted before </body>
+plugins/<slug>/admin.html    optional per-plugin admin panel, loaded in a sandboxed iframe on the plugin's settings screen
 plugins/<slug>/demo.json     optional demo dataset for demo-import plugins
 plugins/<slug>/README.md     setup and behavior notes
 scripts/validate.mjs         local and CI validator
@@ -37,6 +38,9 @@ Each entry in `catalog.json` declares `slug`, `name`, `version`, `description`, 
 
 - `slug`, `name`, `version`, `description`, `author`, `license`, `icon`: identity and display.
 - `capabilities`: list of `embed`, `tracking`, `connector`, `crm`, `email`, `analytics`, `demo-import`, `ai`, `sync`, `clone`.
+- `min_core_version`: optional semver floor (for example `0.6.0`). Install and enable are refused when the running core is older, and the plugin's admin panel is skipped at page load with a notice.
+- `admin`: optional relative path to the plugin's admin panel HTML (usually `admin.html`). The panel runs in a sandboxed iframe on the plugin's settings screen and talks to the admin API through the `window.Quillr` bridge: `Quillr.settings.values` and `Quillr.settings.secrets_set` (refreshed on every save via a postMessage handshake), `Quillr.api.get/post/put/del`, `Quillr.toast.success/error` and `Quillr.onReady`.
+- `server`: optional slug of the plugin's server-side Go package compiled into the core binary under `productplugins/`. Manifest-only plugins omit it.
 - `connector`: `hubspot` or `brevo`. Quillr queues a connector job on each new public form submission.
 - `head` and `body`: relative `.html` templates rendered with Go `html/template` using non-secret settings as values.
 - `demo`: relative `.json` dataset with `assets`, `content_types` and `entries`.

@@ -14,18 +14,30 @@
 
   <fieldset style="border:1px solid #e5e7eb;border-radius:6px;padding:10px;margin:0 0 10px">
     <legend style="font-size:12px;font-weight:600;color:#374151;padding:0 4px">Link existing translation</legend>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+    <div style="display:flex;flex-direction:column;gap:8px">
       <label style="display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6b7280">
-        Source entry ID
-        <input id="link-src" type="text" placeholder="uuid" style="width:240px;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit">
+        Content type
+        <select id="link-type" style="padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit;background:#fff">
+          <option value="">Loading...</option>
+        </select>
       </label>
-      <label style="display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6b7280">
-        Target entry ID
-        <input id="link-tgt" type="text" placeholder="uuid" style="width:240px;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit">
-      </label>
-      <button id="link-btn" style="padding:4px 12px;border:1px solid #3b82f6;color:#3b82f6;background:#fff;border-radius:4px;cursor:pointer;font:inherit">
-        Link
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <label style="display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6b7280">
+          Source entry
+          <select id="link-src" style="width:260px;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit;background:#fff" disabled>
+            <option value="">Choose a content type first</option>
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:2px;font-size:11px;color:#6b7280">
+          Target entry
+          <select id="link-tgt" style="width:260px;padding:4px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit;background:#fff" disabled>
+            <option value="">Choose a source first</option>
+          </select>
+        </label>
+        <button id="link-btn" style="padding:4px 12px;border:1px solid #3b82f6;color:#3b82f6;background:#fff;border-radius:4px;cursor:pointer;font:inherit" disabled>
+          Link
+        </button>
+      </div>
     </div>
     <div id="link-status" style="margin-top:6px;font-size:12px;color:#6b7280;white-space:pre-wrap"></div>
   </fieldset>
@@ -41,8 +53,67 @@
     el.textContent = text;
     el.style.color = ok === true ? '#15803d' : ok === false ? '#b91c1c' : '#6b7280';
   };
+  const entryLabel = (e) => '[' + (e.locale || '?').toUpperCase() + '] ' + (e.title || '(untitled)') + ' /' + e.slug;
+  let entries = [];
 
-  Quillr.onReady(() => {
+  function setSelect(sel, placeholder, disabled) {
+    sel.innerHTML = '';
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = placeholder;
+    sel.appendChild(opt);
+    sel.disabled = disabled;
+  }
+
+  function fillSource() {
+    const src = $('link-src');
+    setSelect(src, entries.length ? 'Choose the source entry' : 'No entries of this type', !entries.length);
+    entries.forEach((e) => {
+      const opt = document.createElement('option');
+      opt.value = e.id;
+      opt.textContent = entryLabel(e);
+      src.appendChild(opt);
+    });
+    fillTarget();
+  }
+
+  function fillTarget() {
+    const tgt = $('link-tgt');
+    const src = $('link-src');
+    const source = entries.find((e) => e.id === src.value);
+    if (!source) {
+      setSelect(tgt, 'Choose a source first', true);
+      $('link-btn').disabled = true;
+      return;
+    }
+    const others = entries.filter((e) => e.id !== source.id && e.locale !== source.locale);
+    setSelect(tgt, others.length ? 'Choose the entry to link' : 'No entry in another locale', !others.length);
+    others.forEach((e) => {
+      const opt = document.createElement('option');
+      opt.value = e.id;
+      opt.textContent = entryLabel(e);
+      tgt.appendChild(opt);
+    });
+    $('link-btn').disabled = !others.length;
+  }
+
+  async function loadEntries(uid) {
+    const src = $('link-src');
+    const tgt = $('link-tgt');
+    setSelect(src, 'Loading...', true);
+    setSelect(tgt, 'Choose a source first', true);
+    $('link-btn').disabled = true;
+    try {
+      const res = await Quillr.api.get('/api/admin/entries?type=' + encodeURIComponent(uid) + '&limit=100');
+      entries = (res && res.data) || [];
+    } catch (err) {
+      entries = [];
+      status('link-status', 'Could not load entries: ' + (err && err.message ? err.message : err), false);
+    }
+    fillSource();
+  }
+
+  Quillr.onReady(async () => {
     const v = Quillr.settings.values;
     const provider = v.provider || 'ai';
     const providerStatus = $('provider-status');
@@ -58,26 +129,52 @@
       }
     }
 
-    $('link-btn').addEventListener('click', async () => {
-      const srcId = $('link-src').value.trim();
-      const tgtId = $('link-tgt').value.trim();
-      if (!srcId || !tgtId) { status('link-status', 'Both entry IDs are required.', false); return; }
-      status('link-status', 'Linking...');
-      try {
-        const entry = await Quillr.api.get('/api/admin/entries/' + encodeURIComponent(tgtId));
-        const targetLocale = (entry && entry.locale) || '';
-        if (!targetLocale) { status('link-status', 'Target entry has no locale.', false); return; }
-        const res = await Quillr.api.post('/api/admin/entries/' + encodeURIComponent(srcId) + '/link-translation', {
-          target_id: tgtId,
-          target_locale: targetLocale,
-        });
-        status('link-status', 'Linked. group=' + (res && res.translation_group_id || '?'), true);
-        Quillr.toast.success('Translation linked');
-      } catch (err) {
-        status('link-status', 'Error: ' + (err && err.message ? err.message : err), false);
-        Quillr.toast.error('Link failed', (err && err.message) || 'Unknown error');
-      }
+    const typeSel = $('link-type');
+    try {
+      const res = await Quillr.api.get('/api/admin/content-types');
+      const types = (res && res.data) || [];
+      setSelectStatic(typeSel, types.length ? 'Choose a content type' : 'No content types');
+      types.forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.uid;
+        opt.textContent = t.name || t.uid;
+        typeSel.appendChild(opt);
+      });
+    } catch (err) {
+      setSelectStatic(typeSel, 'Could not load content types');
+      status('link-status', 'Could not load content types: ' + (err && err.message ? err.message : err), false);
+    }
+    typeSel.addEventListener('change', () => {
+      if (typeSel.value) { loadEntries(typeSel.value); } else { fillSource(); }
     });
+    $('link-src').addEventListener('change', fillTarget);
+  });
+
+  function setSelectStatic(sel, placeholder) {
+    sel.innerHTML = '';
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = placeholder;
+    sel.appendChild(opt);
+  }
+
+  $('link-btn').addEventListener('click', async () => {
+    const srcId = $('link-src').value;
+    const tgtId = $('link-tgt').value;
+    const target = entries.find((e) => e.id === tgtId);
+    if (!srcId || !tgtId || !target) { status('link-status', 'Choose a source and a target entry.', false); return; }
+    status('link-status', 'Linking...');
+    try {
+      const res = await Quillr.api.post('/api/admin/entries/' + encodeURIComponent(srcId) + '/link-translation', {
+        target_id: tgtId,
+        target_locale: target.locale,
+      });
+      status('link-status', 'Linked. group=' + (res && res.translation_group_id || '?'), true);
+      Quillr.toast.success('Translation linked');
+    } catch (err) {
+      status('link-status', 'Error: ' + (err && err.message ? err.message : err), false);
+      Quillr.toast.error('Link failed', (err && err.message) || 'Unknown error');
+    }
   });
 })();
 </script>
