@@ -1,7 +1,7 @@
 {
   "slug": "brevo-connector",
   "name": "Brevo Connector",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Add contacts from Quillr forms to Brevo and optionally subscribe them to a list.",
   "author": "Quillr",
   "license": "MIT",
@@ -15,14 +15,55 @@
     "newsletter",
     "leads"
   ],
-  "min_core_version": "0.6.0",
+  "min_core_version": "0.6.11",
   "admin": "admin.html",
   "featured": true,
   "capabilities": [
     "connector",
     "email"
   ],
-  "connector": "brevo",
+  "connector": {
+    "base": "https://api.brevo.com",
+    "auth": {
+      "type": "header",
+      "name": "api-key",
+      "secret": "api_key"
+    },
+    "request": {
+      "method": "POST",
+      "path": "/v3/contacts",
+      "body": {
+        "email": { "field": "email" },
+        "updateEnabled": true,
+        "listIds": { "setting": "list_id", "as_list": true },
+        "attributes": {
+          "FIRSTNAME": { "field": "first_name" },
+          "LASTNAME": { "field": "last_name" },
+          "SMS": { "field": "phone" }
+        }
+      }
+    },
+    "fallback": {
+      "status": 400,
+      "body_contains": ["duplicate", "already exist", "contact already"],
+      "request": {
+        "method": "PUT",
+        "path": "/v3/contacts/{email}",
+        "body": {
+          "listIds": { "setting": "list_id", "as_list": true },
+          "attributes": {
+            "FIRSTNAME": { "field": "first_name" },
+            "LASTNAME": { "field": "last_name" },
+            "SMS": { "field": "phone" }
+          }
+        }
+      }
+    },
+    "test": {
+      "method": "GET",
+      "path": "/v3/account"
+    }
+  },
   "settings": [
     {
       "key": "api_key",

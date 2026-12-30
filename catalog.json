@@ -53,7 +53,7 @@
     {
       "slug": "hubspot-connector",
       "name": "HubSpot Connector",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Send contacts from Quillr forms to HubSpot CRM as leads with name, email, phone and company.",
       "author": "Quillr",
       "license": "MIT",
@@ -77,7 +77,7 @@
     {
       "slug": "brevo-connector",
       "name": "Brevo Connector",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Add contacts from Quillr forms to Brevo and optionally subscribe them to a list.",
       "author": "Quillr",
       "license": "MIT",
